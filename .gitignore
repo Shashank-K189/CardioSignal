@@ -1,0 +1,42 @@
+# Python virtual environment
+.venv/
+
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+secrets.toml
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.pfx
+*.p12
+.aws/
+.ssh/
+
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+
+# Locally downloaded recordings and generated experiment exports
+/data/
+/results/*
+!/results/README.md
+!/results/systematic_trials.csv
+!/results/systematic_summary.csv

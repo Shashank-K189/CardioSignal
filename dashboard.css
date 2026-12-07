@@ -1,0 +1,106 @@
+.block-container {
+    max-width: 90rem;
+    padding-top: 3.4rem;
+    padding-bottom: 3rem;
+}
+
+.cs-hero {
+    background: radial-gradient(ellipse at 100% 0%, #153848, transparent 58%),
+        linear-gradient(130deg, #152337, #0e1727 70%);
+    border: 1px solid #2b4054;
+    border-radius: 1.15rem;
+    padding: clamp(1.25rem, 3vw, 2.65rem);
+}
+
+.cs-brand {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.65rem, 2vw, 1.2rem);
+    margin-bottom: 1.1rem;
+}
+
+.cs-logo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: clamp(2.6rem, 6vw, 4rem);
+    aspect-ratio: 1;
+    border: 1px solid #387167;
+    border-radius: 0.9rem;
+    background: #102e32;
+}
+
+.cs-pulse {
+    width: 73%;
+    height: 55%;
+    background: #5ce1c2;
+    clip-path: polygon(0 52%, 23% 52%, 34% 33%, 43% 55%, 56% 2%,
+        67% 82%, 76% 52%, 100% 52%, 100% 60%, 80% 60%, 65% 99%,
+        54% 26%, 44% 78%, 33% 49%, 27% 60%, 0 60%);
+}
+
+.cs-hero h1 {
+    color: #f1f5fb;
+    font-size: clamp(1.8rem, 4.5vw, 3.4rem);
+    letter-spacing: -0.055em;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+}
+
+.cs-hero .cs-subtitle {
+    color: #87e7d3;
+    font-size: clamp(0.85rem, 1.65vw, 1.12rem);
+    font-weight: 600;
+    margin: 0.48rem 0 0;
+}
+
+.cs-hero .cs-description {
+    color: #d2deed;
+    max-width: 62ch;
+    margin: 0 0 0.8rem;
+}
+
+.cs-hero .cs-disclaimer {
+    color: #a9b9ce;
+    font-size: 0.82rem;
+    margin: 0;
+}
+
+[data-testid="stSidebar"] [data-testid="stHeading"] h3 {
+    color: #87e7d3;
+    font-size: 0.91rem;
+    padding-bottom: 0.2rem;
+}
+
+[data-testid="stSidebar"] hr {
+    margin: 0.25rem 0;
+    border-color: #2c3b50;
+}
+
+[data-testid="stMetric"] {
+    min-height: 7.2rem;
+    background: linear-gradient(145deg, #172437, #111c2d);
+    border-color: #2c3b50;
+}
+
+[data-testid="stMetricLabel"] p {
+    color: #b9c8dc;
+    white-space: normal;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: clamp(1rem, 2vw, 1.75rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.st-key-snr-positive [data-testid="stMetricValue"] { color: #5ce1c2; }
+.st-key-snr-negative [data-testid="stMetricValue"] { color: #f7a18e; }
+
+[data-testid="stPlotlyChart"] {
+    background: #121e2f;
+    border: 1px solid #2c3b50;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
