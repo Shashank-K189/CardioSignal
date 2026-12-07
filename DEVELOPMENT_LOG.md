@@ -28,3 +28,9 @@
 - Added dataset and license URLs to both benchmark CSVs and a separate attribution notice inside live experiment ZIPs. Documented the actual AI assistance and the project owner's requirements and manual application testing.
 - Separated pytest into development requirements and pinned Jinja2 explicitly for table styling. The runtime manifest resolved to Linux x86-64 Python 3.12 wheels, the local environment passed pip's dependency check, and WFDB’s remote fallback matched local waveform samples and annotations for all three records.
 - All **21 automated tests passed**. Checked the prospective public file set for credentials, private paths, raw recordings, virtual environment, and generated local artifacts. The project remains local. The hosted runtime and a Git release commit and tag remain pending.
+
+### v1.0.1 bundled ECG recordings
+
+- The v1.0.0 Git tree did not include ECG files, so the hosted app depended on live PhysioNet reads. The reported header load error did not recur during the initial cloud check.
+- Bundled the nine original files for records 100, 101, and 103 with separate ODC Attribution 1.0 documentation. Verified every file byte for byte against PhysioNet and prevented line-ending conversion on the bundled files.
+- Made the record loader local-only and added a specific error for missing bundled files. All **22 tests passed**, including waveform and reference annotation checks for every record with network connections blocked.

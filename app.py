@@ -23,7 +23,7 @@ from signal_processing import (
 )
 
 COLORS = ("#81B8FF", "#FFD185", "#5CE1C2")
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 PANEL = "#121E2F"
 FOREGROUND = "#E8F0FB"
 MUTED = "#A9B9CE"
@@ -321,7 +321,7 @@ def main():
         try:
             header = get_header(record)
         except (OSError, ValueError, RuntimeError) as error:
-            st.error(f"Could not read record {record}. Check the local data files or access to PhysioNet.")
+            st.error(f"Could not read bundled record {record}. Check the files in the app's data folder.")
             st.caption(str(error))
             return
         lead = st.selectbox("ECG lead", range(header.n_signals), format_func=lambda index: header.signals[index].name)

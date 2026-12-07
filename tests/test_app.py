@@ -1,5 +1,6 @@
 import io
 import json
+import socket
 import zipfile
 
 import numpy as np
@@ -9,19 +10,22 @@ import wfdb
 from streamlit.testing.v1 import AppTest
 
 from app import SNR_CHANGE, compare_snr, export_experiment, snr_change_chart
+import ecg_data
 from ecg_data import BEAT_SYMBOLS, DATA_DIR, DATASET_URL, LICENSE_URL, RECORDS, load_segment, read_header
 from signal_processing import METHODS
 
-requires_recordings = pytest.mark.skipif(
-    not all((DATA_DIR / f"{record}.{ext}").is_file()
-            for record in RECORDS for ext in ("hea", "dat", "atr")),
-    reason="The real-data integration tests require the nine local MIT-BIH files.",
-)
+@pytest.fixture
+def block_network(monkeypatch):
+    def reject_network(*args, **kwargs):
+        pytest.fail("Bundled ECG loading attempted to access the network")
+
+    monkeypatch.setattr(socket, "getaddrinfo", reject_network)
+    monkeypatch.setattr(socket.socket, "connect", reject_network)
+    monkeypatch.setattr(socket.socket, "connect_ex", reject_network)
 
 
-@requires_recordings
 @pytest.mark.parametrize("record", RECORDS)
-def test_record_metadata_physical_samples_and_annotations(record):
+def test_record_metadata_physical_samples_and_annotations(record, block_network):
     header = read_header(record)
     start, stop = 360, 3960
     segment = load_segment(record, 1, start, stop)
@@ -36,7 +40,12 @@ def test_record_metadata_physical_samples_and_annotations(record):
     np.testing.assert_array_equal(segment.beats, expected)
 
 
-@requires_recordings
+def test_missing_bundle_reports_the_record_without_network_fallback(tmp_path, monkeypatch, block_network):
+    monkeypatch.setattr(ecg_data, "DATA_DIR", tmp_path)
+    with pytest.raises(FileNotFoundError, match=r"Missing bundled ECG files: 100.hea, 100.dat, 100.atr"):
+        read_header("100")
+
+
 def test_dashboard_controls_recalculate_real_ecg():
     app = AppTest.from_file(DATA_DIR.parent / "app.py", default_timeout=30).run()
     assert not app.exception and not app.error

@@ -34,9 +34,11 @@ class ECGSegment:
 def _record_source(record):
     if record not in RECORDS:
         raise ValueError(f"Unsupported MIT-BIH record {record!r}")
-    if all((DATA_DIR / f"{record}.{ext}").is_file() for ext in ("hea", "dat", "atr")):
-        return str(DATA_DIR / record)
-    return f"https://physionet.org/files/{DATASET}/{record}"
+    filenames = [f"{record}.{ext}" for ext in ("hea", "dat", "atr")]
+    missing = [name for name in filenames if not (DATA_DIR / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing bundled ECG files: {', '.join(missing)}")
+    return str(DATA_DIR / record)
 
 
 def read_header(record):

@@ -1,0 +1,4 @@
+# Preserve the exact bytes of the distributed PhysioNet files.
+/data/*.hea -text whitespace=cr-at-eol
+/data/*.dat binary
+/data/*.atr binary

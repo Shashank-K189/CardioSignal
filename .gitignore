@@ -34,8 +34,20 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Locally downloaded recordings and generated experiment exports
-/data/
+# Bundle only the approved PhysioNet records and their attribution.
+/data/*
+!/data/100.hea
+!/data/100.dat
+!/data/100.atr
+!/data/101.hea
+!/data/101.dat
+!/data/101.atr
+!/data/103.hea
+!/data/103.dat
+!/data/103.atr
+!/data/README.md
+
+# Generated experiment exports
 /results/*
 !/results/README.md
 !/results/systematic_trials.csv

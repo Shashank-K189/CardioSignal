@@ -1,4 +1,4 @@
-# CardioSignal v1.0.0
+# CardioSignal v1.0.1
 
 CardioSignal is a Python engineering lab for investigating how digital filters affect ECG waveform fidelity and heartbeat detection under electrical interference. It uses real, annotated recordings and recalculates the experiment whenever a setting changes. It is educational and is not intended for medical diagnosis.
 
@@ -21,9 +21,9 @@ Open PowerShell in the CardioSignal folder. Use the existing virtual environment
 
 Open [http://127.0.0.1:8501](http://127.0.0.1:8501). Press Ctrl+C in PowerShell to stop the server.
 
-On a fresh checkout, use Python 3.12 to create an environment with `python -m venv .venv` and install the pinned dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. On macOS or Linux, use `python3.12 -m venv .venv` and substitute `.venv/bin/python` for the Windows executable in the install and launch commands. If the three files for a selected record are present in `data/`, the app uses them offline. Otherwise WFDB reads directly from versioned PhysioNet URLs. To prepare an offline copy, place each record’s `.hea`, `.dat`, and `.atr` files from the dataset page in `data/`. The folder is ignored by Git.
+On a fresh checkout, use Python 3.12 to create an environment with `python -m venv .venv` and install the pinned dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. On macOS or Linux, use `python3.12 -m venv .venv` and substitute `.venv/bin/python` for the Windows executable in the install and launch commands. Once dependencies are installed, the app reads records 100, 101, and 103 from the bundled `data/` folder without a connection to PhysioNet.
 
-To run the tests, install `requirements-dev.txt` with the same pip command, then run `.\.venv\Scripts\python.exe -m pytest -q` from the project root. Tests requiring the real recordings skip if the local files are absent.
+To run the tests, install `requirements-dev.txt` with the same pip command, then run `.\.venv\Scripts\python.exe -m pytest -q` from the project root.
 
 ## Methods
 
@@ -64,7 +64,7 @@ The notch improved mean SNR by **14.42–34.40 dB** under isolated 60 Hz interfe
 
 This application and its exports contain information from the MIT-BIH Arrhythmia Database, available under the Open Data Commons Attribution License v1.0. Keep source and license notices with shared results. When redistributing covered database material, preserve existing notices and include the license or its URL alongside the material and documentation. [PhysioNet dataset](https://physionet.org/content/mitdb/1.0.0/) · [Data license](https://physionet.org/content/mitdb/view-license/1.0.0/)
 
-The source tree excludes the downloaded recordings. The app displays the dataset notice, the live ZIP includes `DATA_NOTICE.txt`, and both benchmark CSVs carry the dataset and license URLs. The dataset and its derived results retain their attribution under the ODC Attribution License v1.0.
+The source tree includes the original waveform, header, and annotation files for records 100, 101, and 103. The [bundled dataset notice](data/README.md) documents their provenance and redistribution terms. The app displays the dataset notice, the live ZIP includes `DATA_NOTICE.txt`, and both benchmark CSVs carry the dataset and license URLs.
 
 ## Software license
 
@@ -76,4 +76,4 @@ The project owner defined the research goals and requirements and manually teste
 
 ## Community Cloud
 
-The repository uses a root `app.py` and `requirements.txt`. When publication is approved, select `app.py` as the entry point and Python 3.12 in Community Cloud. The hosted app will need outbound access to the public PhysioNet files and requires no dataset credentials. [Community Cloud deployment documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+The repository uses a root `app.py` and `requirements.txt`. Select `app.py` as the entry point and Python 3.12 in Community Cloud. The hosted app reads the bundled records and requires no dataset credentials or outbound access to PhysioNet. [Community Cloud deployment documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
